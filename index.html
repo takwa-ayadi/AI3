@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Cards - Composant Réutilisable</title>
+    <style>
+        .pricing {
+            width: 300px;
+            margin: auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            text-align: left;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .price {
+            font-size: 18px;
+            color: green;
+            margin: 10px 0;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin: 15px 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="pricing-container">
+        <!-- Les cartes seront générées ici par JavaScript -->
+    </div>
+
+    <script>
+        /**
+         * Composant réutilisable pour créer des cartes de pricing
+         * @param {string} title - Le titre du plan
+         * @param {string} price - Le prix du plan
+         * @param {Array<string>} features - Liste des fonctionnalités
+         * @param {string} buttonText - Texte du bouton (optionnel)
+         * @returns {HTMLElement} - L'élément HTML de la carte
+         */
+        function createPricingCard(title, price, features, buttonText = 'Start Trial') {
+            // Créer l'élément principal
+            const card = document.createElement('div');
+            card.className = 'pricing';
+
+            // Créer le titre
+            const titleElement = document.createElement('h2');
+            titleElement.className = 'title';
+            titleElement.textContent = title;
+
+            // Créer le prix
+            const priceElement = document.createElement('p');
+            priceElement.className = 'price';
+            priceElement.textContent = price;
+
+            // Créer la liste des fonctionnalités
+            const featuresList = document.createElement('ul');
+            featuresList.className = 'features';
+            
+            features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = feature;
+                featuresList.appendChild(li);
+            });
+
+            // Créer le bouton
+            const button = document.createElement('button');
+            button.className = 'btn';
+            button.textContent = buttonText;
+            button.addEventListener('click', function() {
+                alert(`Vous avez sélectionné le plan: ${title}`);
+            });
+
+            // Assembler la carte
+            card.appendChild(titleElement);
+            card.appendChild(priceElement);
+            card.appendChild(featuresList);
+            card.appendChild(button);
+
+            return card;
+        }
+
+        // Exemple d'utilisation : créer plusieurs cartes
+        const container = document.getElementById('pricing-container');
+
+        // Carte Basic Plan
+        const basicCard = createPricingCard(
+            'Basic Plan',
+            '$9.99 /month',
+            ['1 GB Storage', 'Basic Support', 'All Core Features']
+        );
+        container.appendChild(basicCard);
+
+        // Carte Pro Plan
+        const proCard = createPricingCard(
+            'Pro Plan',
+            '$19.99 /month',
+            ['10 GB Storage', 'Priority Support', 'All Core Features', 'Advanced Analytics']
+        );
+        container.appendChild(proCard);
+
+        // Carte Enterprise Plan
+        const enterpriseCard = createPricingCard(
+            'Enterprise Plan',
+            '$49.99 /month',
+            ['Unlimited Storage', '24/7 Support', 'All Features', 'Advanced Analytics', 'Custom Integrations'],
+            'Contact Sales'
+        );
+        container.appendChild(enterpriseCard);
+    </script>
+
+</body>
+</html>
+
